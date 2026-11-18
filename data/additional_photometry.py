@@ -13,15 +13,21 @@ def load_BHTOM_photometry(filts_to_use, path_followup, fn_data):
     photometry_info = {'gaiaG_G': ['Space', 'Gaia'], 'gaiaBP_BP': ['Space', 'Gaia'], 'gaiaRP_RP': ['Space', 'Gaia'],}
     followup_photo = {}
     followup_database = {'WISE(W1)': ['wiseW1', 'W1', 'Earth', None],
+                         'WISE(W2)': ['wiseW2', 'W2', 'Earth', None],
                         'ZTF(zg)': ['ztfZG', 'gprime', 'Earth', None],
                         'ZTF(zr)': ['ztfZR', 'rprime', 'Earth', None],
                         'GSA(G)': ['gsaG', 'G', 'Earth', None],
                         'Hubble': ['hubbleH', 'H', 'Space', 'Hubble'],
                         'I(GaiaSP)': ['gaiaI', 'I', 'Earth', None],
                         'V(GaiaSP)': ['gaiaV', 'V', 'Earth', None],
+                        'R(GaiaSP)': ['gaiaR', 'R', 'Earth', None],
+                        'B(GaiaSP)': ['gaiaB', 'B', 'Earth', None],
+                        'U(GaiaSP)': ['gaiaU', 'U', 'Earth', None],
+                        'u(GaiaSP)': ['gaiau', 'uprime', 'Earth', None],
+                        'g(GaiaSP)': ['gaiag', 'gprime', 'Earth', None],
                         'i(GaiaSP)': ['gaiai', 'iprime', 'Earth', None],
                         'r(GaiaSP)': ['gaiar', 'rprime', 'Earth', None],
-                        'g(GaiaSP)': ['gaiag', 'gprime', 'Earth', None],
+                        'z(GaiaSP)': ['gaiaz', 'zprime', 'Earth', None],
                         }
 
     df_followup = pd.read_csv(os.path.join(path_followup, fn_data), sep=';')

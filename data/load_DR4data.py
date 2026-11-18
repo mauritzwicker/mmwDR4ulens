@@ -120,7 +120,6 @@ def format_epoch_astrometry(df):
     phi_deg = df['scan_pos_angle'].to_numpy()
 
     # - Times (TCB)
-    # !!!!!!!! CHECK THIS FUNCTION !!!!!!!!!!!!!!!
     converted_times = df.apply(convert_gaia_times, axis=1)
     df = df.drop(columns=converted_times.columns, errors='ignore')
     df = pd.concat([df, converted_times], axis=1)
@@ -150,7 +149,6 @@ def format_epoch_astrometry(df):
     gates = df['gates'].to_numpy()
 
     # Since parallax_factor_al is not per CCD we want to expand it!
-    # !!!!!!!! CHECK THIS FUNCTION !!!!!!!!!!!!!!!
     parallax_factor_al_ma = expand_row_scalar(parallax_factor_al, centroid_pos_al)
     parallax_factor_ac_ma = expand_row_scalar(parallax_factor_ac, centroid_pos_al)
     transit_id_ma = expand_row_scalar(transit_id, centroid_pos_al)
@@ -402,10 +400,6 @@ def load_all_data_source(source_id, dir_glob, dir_event):
         raise FileNotFoundError('No Directory for: {0}'.format(glob_dir_data))
     else:
         print('Found DR4 Source catalog')
-
-    # !!!!!!!!!!!!!!!
-    # CONTINUE HERE WITH FORMATTING THE EPOCH ASTROMETRY DATA
-    # !!!!!!!!!!!!!!!
 
     # Load Epoch Astrometry
     # agis_epoch_astro is the epoch astrometry of only the values used for the AGIS
