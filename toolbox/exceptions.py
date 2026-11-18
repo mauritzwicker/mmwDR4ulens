@@ -1,0 +1,2 @@
+class InvalidMicrolensingModel(ValueError):
+    pass
