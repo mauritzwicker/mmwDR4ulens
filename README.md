@@ -2,7 +2,14 @@
 
 Joint modelling of Gaia DR4 photometric and astrometric microlensing events.
 
-The code fits the Gaia DR4 epoch photometry (G, BP, RP) and the along-scan epoch astrometry of a microlensing event together, with a point-source point-lens model including annual parallax and, optionally, light from the lens. Ground-based follow-up photometry can be added. From the fit it derives the Einstein radius, the microlensing parallax, the lens mass and the distances to the lens and the source.
+** Wicker et al. in prep **
+
+Fit the Gaia DR4 epoch photometry (G, BP, RP) and the along-scan epoch astrometry of a microlensing event.
+PSPL model including annual parallax and, optionally, light from the lens. 
+Ground-based follow-up photometry can be added. 
+From the fit it derives the Einstein radius, the microlensing parallax, the lens mass and the distances to the lens and the source.
+
+_The code was written by a human (me) and then formatted into a clean object oriented repository using Anthropic's Claude Opus 5.5. This has been extensively tested by me._
 
 ## Features
 
