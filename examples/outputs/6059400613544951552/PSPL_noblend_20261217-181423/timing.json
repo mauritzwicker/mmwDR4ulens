@@ -1,8 +1,0 @@
-{
-  "method": "DE",
-  "blend_flux": "noblend",
-  "start_fit_s": 12.506314992904663,
-  "MCMC_s": 46.7432119846344,
-  "total_fit_s": 59.24952697753906,
-  "wall_clock_incl_setup_s": 59.25041699409485
-}

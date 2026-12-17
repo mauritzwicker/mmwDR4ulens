@@ -303,12 +303,8 @@ def get_epoch_astrometry(source_id, glob_dir_data):
     '''
     epoch_astro_fn = 'epoch_astrometry_{0}.pkl'.format(source_id)
     df_epochastrometry = load_epoch_astrometry(glob_dir_data, epoch_astro_fn)
-    # !!!!!!!!!!!!!!!
-    # CONTINUE HERE WITH FORMATTING THE EPOCH ASTROMETRY DATA
-    # !!!!!!!!!!!!!!!
-    
-    ddata_epochphotometry, agis_ddata_epochphotometry = format_epoch_astrometry(df_epochastrometry)
-    return(ddata_epochphotometry, agis_ddata_epochphotometry)
+    epoch_astro, agis_epoch_astro = format_epoch_astrometry(df_epochastrometry)
+    return(epoch_astro, agis_epoch_astro)
 
 
 def load_epoch_photometry(path_data, fn_data):
@@ -408,19 +404,22 @@ def load_all_data_source(source_id, dir_glob, dir_event):
     # agis_epoch_astro is the epoch astrometry of only the values used for the AGIS
     try:
         epoch_astro, agis_epoch_astro = get_epoch_astrometry(source_id, glob_dir_data)
-    except:
+    except Exception as error:
+        print('Could not load the epoch astrometry of {0}: {1}: {2}'.format(source_id, type(error).__name__, error))
         epoch_astro = None
         agis_epoch_astro = None
     # Load Epoch Photometry
     try:
         epoch_photo = get_epoch_photometry(source_id, glob_dir_data)
-    except:
+    except Exception as error:
+        print('Could not load the epoch photometry of {0}: {1}: {2}'.format(source_id, type(error).__name__, error))
         epoch_photo = None
 
     # Load Gaia Source Catalogue
     try:
         source_data = get_gaia_source(source_id, glob_dir_data)
-    except:
+    except Exception as error:
+        print('Could not load the gaia_source of {0}: {1}: {2}'.format(source_id, type(error).__name__, error))
         source_data = None
 
     return(epoch_astro, agis_epoch_astro, epoch_photo, source_data)

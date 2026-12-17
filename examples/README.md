@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.abspath('../..'))
 
 If your working directory is not `examples/` (e.g. in VS Code), use the absolute path of that folder instead.
 
-Packages: `numpy`, `pandas`, `scipy`, `matplotlib`, `astropy`, `astroquery`, `emcee`, `corner`.
+Packages: `numpy`, `pandas`, `scipy`, `matplotlib`, `astropy`, `astroquery`, `emcee`, `corner`, `pyarrow` (the example data are pandas pickles with Arrow-backed columns).
 
 Network access:
 - Gaia ESA Archive (`gea.esac.esa.int`): notebooks 01–03.
@@ -27,16 +27,17 @@ examples/
 │   ├── epoch_astrometry_<source_id>.pkl
 │   ├── epoch_photometry_<source_id>.pkl
 │   └── bhtom_<source_id>.csv                     # your BHTOM export (10 only)
-└── outputs/
-    ├── vari_microlensing_dr4.csv                 # 01
-    ├── vari_microlensing_selection.csv           # 01, used by the other notebooks
-    ├── screening_catalogue_residuals.csv         # 03
-    └── <source_id>/<run>/                        # fits (JointFit.save) and comparisons
+├── outputs/
+│   ├── vari_microlensing_dr4.csv                 # 01
+│   ├── vari_microlensing_selection.csv           # 01
+│   ├── screening_catalogue_residuals.csv         # 03
+│   └── <source_id>/<run>/                        # fits (JointFit.save) and comparisons
+└── outputs_injection/<source_id>/<run>/          # 06: fits of simulated data
 ```
 
 Keep the `dr4_<source_id>` folder name: `compare_event` and `compare_event_methods` look for `gaia_source` there. Use `user.path_data = 'data'` and `user.dir_data = 'dr4_<source_id>'`.
 
-The notebooks take the first event of `outputs/vari_microlensing_selection.csv`; set `source_id` to any other DR4 source.
+The notebooks use GaiaDR3-ULENS-001 (Gaia DR4 6059400613544951552), whose data are in `data/dr4_6059400613544951552/` (with a BHTOM export for notebook 10). Set `source_id` to any other DR4 source (e.g. one selected in 01) after downloading its data with 02.
 
 ## Notebooks
 
@@ -52,7 +53,7 @@ The notebooks take the first event of `outputs/vari_microlensing_selection.csv`;
 | `07_blend_vs_noblend` | Fits without blend and with lens light, `compare_event` | 02 |
 | `08_starting_strategies` | DE vs TRF u0+ / u0− starts for both blend models, `compare_event_methods` | 02 |
 | `09_astrometry_only_with_external_photometry` | Astrometry only, photometric parameters fixed or with priors on π<sub>E</sub> | 02 |
-| `10_adding_followup_photometry` | Add BHTOM photometry, fit Gaia only vs Gaia + follow-up | 02, BHTOM export |
+| `10_adding_followup_photometry` | Add BHTOM photometry (here WISE W1, W2), fit Gaia only vs Gaia + follow-up | 02, BHTOM export |
 | `11_derived_parameters_and_zeropoint` | Lens mass, distances, effect of the parallax zero point | a blend fit from 00 or 07 |
 
 Suggested order: 01 → 02 → 04 → 05 → 00 → 06 → 07 → 08 → 09 → 10 → 11 (03 any time after 01).
@@ -60,8 +61,9 @@ Suggested order: 01 → 02 → 04 → 05 → 00 → 06 → 07 → 08 → 09 → 
 ## Notes
 
 - **Quick-look settings.** The fitting notebooks use `mcmc_nsteps = 2000` and `de_max_iteration = 300` (defaults 10000 and 20000), so the MCMC warns that the chains are shorter than 50 autocorrelation times. Use the defaults for results.
-- **Starting point.** 00, 06, 09 and 10 start the MCMC from the photometric fit with parallax (both signs of u0) + the Gaia catalogue 5p (`user.mcmc_start = 'initial'`). The DE start can stop in a local minimum (it stops when the population energies agree within `de_atol`); check DE solutions against this start (08), and check that no parameter sits at its bound.
+- **Starting point.** The fits start the MCMC from the photometric fit with parallax + the Gaia catalogue 5p (`user.mcmc_start = 'initial'`). 00 and 07 fit both signs of u0 and keep the higher log-probability: the sign preferred by the photometry alone (`initial_u0_sign = 'best'`) need not be the best joint solution. The DE start can stop in a local minimum (it stops when the population energies agree within `de_atol`); compare starts with 08, and check that no parameter sits at its bound.
 - **Changing settings of a prepared event.** `JointFit(event, user)` prepares the event with `event.user`. After changing `phot_selected`, `t0par` or `photometric_parameters`, set `event.user = user` and call `event.prepare()` first (as in 09 and 10).
 - **Plot formats.** The notebooks save PNG only (`user.plot_formats = ['png']`): PDF corner plots of long chains need several GB of memory.
 - **Follow-up photometry.** Do not add `GSA(G)` together with the DR4 G band: it is the same Gaia data.
-- Runs accumulate in `outputs/<source_id>/`; the comparisons use the latest complete run of each kind.
+- Runs accumulate in `outputs/<source_id>/` (06 writes to `outputs_injection/`, so fits of simulated data are not mixed with the real ones). `compare_event` and `compare_event_methods` use the latest complete run of each kind unless `run_dirs` is given.
+- The BHTOM export contains public survey photometry (2MASS, (NEO)WISE, ASAS-SN, ATLAS, Gaia, SkyMapper, DECaPS); acknowledge BHTOM and the surveys when using it.

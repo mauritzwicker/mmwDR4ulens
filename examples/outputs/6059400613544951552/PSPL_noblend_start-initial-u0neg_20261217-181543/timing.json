@@ -1,8 +1,0 @@
-{
-  "method": "TRF_u0neg",
-  "blend_flux": "noblend",
-  "start_fit_s": 0.06426310539245605,
-  "MCMC_s": 20.284724950790405,
-  "total_fit_s": 20.34898805618286,
-  "wall_clock_incl_setup_s": 20.349421739578247
-}

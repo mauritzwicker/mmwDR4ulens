@@ -1,15 +1,24 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
 .ipynb_checkpoints/
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# environment / secrets
+.env
+
+# example runs (fits, plots, query results)
+examples/outputs/
+examples/outputs_injection/
+
+# large data products
 *.fits
 *.h5
 *.npy
-.env
-.DS_Store
-__MACOSX
-.csv
-.json
-.fits
-.pkl
-.pickle
-*/examples/data/*
+
+# example data: only GaiaDR3-ULENS-001 is part of the repository
+examples/data/*
+!examples/data/dr4_6059400613544951552/

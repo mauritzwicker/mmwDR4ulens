@@ -1,7 +1,7 @@
 '''
 Query the Gaia DR4 archive (ADQL + DataLink) and save the files that load_DR4data reads:
 
-    <path_data>/<dir_event>/gaia_source_Catalog_Xmatch_<source_id>.pkl
+    <path_data>/<dir_event>/gaia_source_Catalog_Xmatch_<source_id>.pkl      (dir_event default: dr4_<source_id>)
     <path_data>/<dir_event>/epoch_astrometry_<source_id>.pkl
     <path_data>/<dir_event>/epoch_photometry_<source_id>.pkl
 '''
@@ -71,7 +71,7 @@ def load_datalink(source_id, retrieval_type):
 
 
 def event_directory(source_id, path_data, dir_event=None):
-    return(os.path.join(path_data, str(source_id) if dir_event is None else dir_event))
+    return(os.path.join(path_data, 'dr4_{0}'.format(source_id) if dir_event is None else dir_event))
 
 
 def save_event_data(source_id, gaia_source, epoch_astrometry, epoch_photometry, path_data, dir_event=None):

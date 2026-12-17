@@ -2,7 +2,7 @@
 
 Joint modelling of Gaia DR4 photometric and astrometric microlensing events.
 
-** Wicker et al. in prep **
+**Wicker et al. (in prep.)**
 
 Fit the Gaia DR4 epoch photometry (G, BP, RP) and the along-scan epoch astrometry of a microlensing event.
 PSPL model including annual parallax and, optionally, light from the lens. 
@@ -23,7 +23,7 @@ _The code was originally written and tested by a human (me). Once this was done 
 
 ## Requirements
 
-`numpy`, `scipy`, `pandas`, `matplotlib`, `astropy`, `astroquery`, `emcee`, `corner`
+`numpy`, `scipy`, `pandas`, `matplotlib`, `astropy`, `astroquery`, `emcee`, `corner`, `pyarrow` (to read the example data)
 
 ## Usage
 
