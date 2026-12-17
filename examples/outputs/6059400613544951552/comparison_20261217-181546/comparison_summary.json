@@ -1,0 +1,51 @@
+{
+  "event_name": "6059400613544951552",
+  "source_id": 6059400613544951552,
+  "preferred_model": "no blend",
+  "summary": [
+    "MCMC: preferred model = no blend (Delta BIC = 1982.3, very strong; -2 Delta lnL = 1960.7 in its favour, with 14 vs 17 free parameters). NOT RELIABLE: the blend fit is not at its optimum (see warning).",
+    "DE: preferred model = no blend (Delta BIC = 9033.4); agrees with the MCMC.",
+    "WARNING MCMC: the blend fit has a LOWER likelihood than the no-blend fit (-2 Delta lnL = 1960.7), although the no-blend model is the special case rG = 0 of the blend model: the blend fit did not reach its optimum (local solution or not converged); rerun it before comparing the models.",
+    "WARNING DE: the blend fit has a LOWER likelihood than the no-blend fit (-2 Delta lnL = 9011.7), although the no-blend model is the special case rG = 0 of the blend model: the blend fit did not reach its optimum (local solution or not converged); rerun it before comparing the models.",
+    "WARNING MCMC: the two models found DIFFERENT solutions (t0 = 2457264.3 vs 2457263.1, tE = 47.4 vs 180.3 d; photometric chi2 = 9228.3 vs 8747.7). The fit with the higher photometric chi2 (no blend) is probably in a local minimum: rerun it (more DE iterations or popsize, or the initial-fit start).",
+    "WARNING DE: the two models found DIFFERENT solutions (t0 = 2457264.3 vs 2457238.0, tE = 47.4 vs 533.4 d; photometric chi2 = 9224.6 vs 15336.8). The fit with the higher photometric chi2 (blend = lens light) is probably in a local minimum: rerun it (more DE iterations or popsize, or the initial-fit start).",
+    "WARNING no blend: chain not converged (n_steps / tau_max = 22.9, split-half drift = 0.09 sigma) - treat the errors as indicative.",
+    "WARNING blend = lens light: chain not converged (n_steps / tau_max = 7.5, split-half drift = 1.99 sigma) - treat the errors as indicative.",
+    "no blend: DE vs MCMC: largest pull 1.3 sigma; -lnL(DE) - (-lnL(MCMC best)) = +3.10 (MCMC found a better solution than DE)",
+    "blend = lens light: DE vs MCMC: largest pull 26.8 sigma; -lnL(DE) - (-lnL(MCMC best)) = +3528.61 (MCMC found a better solution than DE)"
+  ],
+  "runs": {
+    "noblend": "outputs/6059400613544951552/PSPL_noblend_20261217-181423",
+    "fblend": "outputs/6059400613544951552/PSPL_fblend_20261217-181508"
+  },
+  "convergence": {
+    "no blend": {
+      "n_steps": 2000,
+      "burnin": 262,
+      "n_walkers_removed": 0,
+      "tau_max": 87.38981667577364,
+      "n_steps / tau_max": 22.885961729616987,
+      "max split-half drift [sigma]": 0.0850034455466488,
+      "acceptance": 0.3976306334985675,
+      "converged": false
+    },
+    "blend = lens light": {
+      "n_steps": 2000,
+      "burnin": 797,
+      "n_walkers_removed": 0,
+      "tau_max": 265.7072831041807,
+      "n_steps / tau_max": 7.527080088413773,
+      "max split-half drift [sigma]": 1.994892245178616,
+      "acceptance": 0.4051088044022011,
+      "converged": false
+    }
+  },
+  "lens_light_check": {
+    "G_source": 15.405847406676722,
+    "G_lens": [
+      14.067496181248991,
+      0.05016276222541727,
+      0.14443189079471175
+    ]
+  }
+}

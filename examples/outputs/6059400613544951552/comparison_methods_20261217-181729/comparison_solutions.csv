@@ -1,0 +1,7 @@
+blend,run,reference (best run),u0 sign,-2 Delta lnL to reference,largest pull [sigma],parameter,same solution as reference
+no blend,no blend | DE -> MCMC,no blend | TRF u0- -> MCMC,-,0.5338033685729897,0.09687329422693791,parallax,True
+no blend,no blend | TRF u0+ -> MCMC,no blend | TRF u0- -> MCMC,+,972.0037645049124,1602.2833609886236,u0,False
+no blend,no blend | TRF u0- -> MCMC,no blend | TRF u0- -> MCMC,-,0.0,0.0,t0,True
+blend = lens light,blend = lens light | DE -> MCMC,blend = lens light | TRF u0- -> MCMC,-,30621.15243608631,722.7281399826642,tE,False
+blend = lens light,blend = lens light | TRF u0+ -> MCMC,blend = lens light | TRF u0- -> MCMC,+,921.0864092899992,64.30424932274117,u0,False
+blend = lens light,blend = lens light | TRF u0- -> MCMC,blend = lens light | TRF u0- -> MCMC,-,0.0,0.0,t0,True

@@ -1,0 +1,135 @@
+{
+    "source_id": 6059400613544951552,
+    "ra_deg": 184.43626770769063,
+    "dec_deg": -59.02941425317442,
+    "trefpllx": 2457266.0,
+    "trefpllx_source": "photometric fit 2457266.0",
+    "fit_LM_results": {
+        "t0": 2457266.4325711373,
+        "err_t0": 0.15539563090931746,
+        "u0": 0.45135908542579206,
+        "err_u0": 0.0036400582311768067,
+        "tE": 47.400433322796864,
+        "err_tE": 0.3192553621411829,
+        "f_source": 63806.760391165866,
+        "f_blend": 0.0,
+        "chi2": 10296.8695360524,
+        "dof": 120,
+        "guess": [
+            2457253.218983483,
+            0.5852693962276702,
+            63.84657425557295
+        ],
+        "success": true
+    },
+    "catalogue_5p": {
+        "drac": 0.0,
+        "ddec": 0.0,
+        "parallax": 0.28170009572082144,
+        "pmra": -6.2255578977208295,
+        "pmdec": 1.25011343323332
+    },
+    "catalogue_5p_errors": {
+        "drac": 0.008741774596273899,
+        "ddec": 0.009363846853375435,
+        "parallax": 0.012001381255686283,
+        "pmra": 0.0054871742613613605,
+        "pmdec": 0.006255432032048702
+    },
+    "catalogue_ruwe": 1.648850917816162,
+    "parallax_zeropoint": -0.0659982554395842,
+    "parallax_zeropoint_origin": "tentative_parallax_bias",
+    "apply_parallax_zeropoint": true,
+    "allow_negative_blend": true,
+    "mcmc_start": "initial",
+    "n_astrometry": 1003,
+    "n_photometry": {
+        "gaiaG_G": 124,
+        "gaiaBP_BP": 120,
+        "gaiaRP_RP": 121
+    },
+    "photometry_info": {
+        "gaiaG_G": [
+            "Space",
+            "Gaia"
+        ],
+        "gaiaBP_BP": [
+            "Space",
+            "Gaia"
+        ],
+        "gaiaRP_RP": [
+            "Space",
+            "Gaia"
+        ]
+    },
+    "fit_parameter_names": [
+        "piEN",
+        "piEE",
+        "thetaE",
+        "pmdec",
+        "pmra",
+        "parallax",
+        "drac",
+        "ddec"
+    ],
+    "bounds": {
+        "piEN": [
+            -0.09667168407604826,
+            0.605899310315605
+        ],
+        "piEE": [
+            -0.4896142927581839,
+            0.4067734632413009
+        ],
+        "thetaE": [
+            0.01,
+            10
+        ],
+        "pmdec": [
+            -30,
+            30
+        ],
+        "pmra": [
+            -30,
+            30
+        ],
+        "parallax": [
+            0.01,
+            1.0
+        ],
+        "drac": [
+            -30.0,
+            30.0
+        ],
+        "ddec": [
+            -30.0,
+            30.0
+        ]
+    },
+    "astrometry_only": true,
+    "photometric_parameters": {
+        "t0": 2457264.5094045736,
+        "u0": 0.42294236842745564,
+        "tE": 52.574146714087405,
+        "piEN": 0.2546138131197783,
+        "piEE": -0.04142041475844148,
+        "t0par": 2457266.0
+    },
+    "photometric_parameters_fixed": [
+        "t0",
+        "u0",
+        "tE"
+    ],
+    "photometric_priors": {
+        "piEN": {
+            "mean": 0.2546138131197783,
+            "sigma": 0.03512854971958266
+        },
+        "piEE": {
+            "mean": -0.04142041475844148,
+            "sigma": 0.04481938779997424
+        }
+    },
+    "rG_fixed": 0.17188873006121932,
+    "rG_origin": "linear fit of the Gaia G photometry with the fixed magnification"
+}

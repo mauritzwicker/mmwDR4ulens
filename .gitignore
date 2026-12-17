@@ -5,3 +5,11 @@ __pycache__/
 *.h5
 *.npy
 .env
+.DS_Store
+__MACOSX
+.csv
+.json
+.fits
+.pkl
+.pickle
+*/examples/data/*

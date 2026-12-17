@@ -1,0 +1,8 @@
+{
+  "method": "TRF_u0pos",
+  "blend_flux": "fblend",
+  "start_fit_s": 0.11755990982055664,
+  "MCMC_s": 25.341379165649414,
+  "total_fit_s": 25.45893907546997,
+  "wall_clock_incl_setup_s": 25.459347009658813
+}

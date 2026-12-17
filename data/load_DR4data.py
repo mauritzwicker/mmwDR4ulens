@@ -234,9 +234,8 @@ def format_epoch_astrometry(df):
     gates_data = np.asarray(np.ma.getdata(gates_ma), dtype=float)
     used_data = np.asarray(np.ma.getdata(used_ma), dtype=bool)
 
-    valid = (
+    usable = (
         ~common_mask
-        & used_data
         & np.isfinite(t_data)
         & np.isfinite(dt_data)
         & np.isfinite(x_data)
@@ -248,6 +247,10 @@ def format_epoch_astrometry(df):
         & np.isfinite(gates_data)
         & (xerr_data > 0)
     )
+    valid = usable & used_data
+
+    # all CCD observations (AGIS-used or not): same cleaning of masked / non-finite entries
+    full_astro_data = {key: np.asarray(np.ma.getdata(values), dtype=float)[usable] for key, values in full_astro_data.items()}
 
     t_obs_astromet = t_data[valid]
     dt_data_lensea = dt_data[valid]
@@ -440,6 +443,9 @@ def bin_epoch_astro_by_transit(epoch_astro, weighted_centroid=True, inflate_erro
         "parallax_factor_ac",
         "gates",
     )
+
+    # AL reference position (ra0, dec0): the binned centroids are measured relative to it too
+    reference_position = {key: epoch_astro[key] for key in ('ra0', 'dec0') if key in epoch_astro}
 
     # Preserve masks before extracting any underlying values.
     arrays = {
@@ -660,4 +666,5 @@ def bin_epoch_astro_by_transit(epoch_astro, weighted_centroid=True, inflate_erro
     for key in binned:
         binned[key] = np.asarray(binned[key])
 
+    binned.update(reference_position)
     return binned
